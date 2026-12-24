@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { motionOn } from "./motion.js";
+import { motionOn } from "../lib/motion.js";
 import { NandutiMark } from "./Nanduti.jsx";
 
 // Afinación estándar, de la primera cuerda (la más aguda, arriba) a la sexta.
@@ -34,7 +34,7 @@ function pluckedString(context, hz) {
   return buffer;
 }
 
-export default function Strings({ t, lang }) {
+export default function Guitar({ t, lang }) {
   const audio = useRef(null);
   const swings = useRef([]);
   const lastRow = useRef(null);

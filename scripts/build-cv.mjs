@@ -1,11 +1,11 @@
-// Genera public/Jose_Panza_CV.pdf con los mismos datos del sitio (src/content.js).
+// Genera public/Jose_Panza_CV.pdf con los mismos datos del sitio (src/content/).
 // Usa Chrome instalado; si está en otra ruta: CHROME_PATH=/ruta npm run cv
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { career, education, links, methods, packages, projects, roles, security, ui, work } from "../src/content.js";
+import { career, education, links, methods, packages, projects, roles, security, ui, work } from "../src/content/index.js";
 
 const lang = "es";
 const chrome =
@@ -28,14 +28,14 @@ const html = `<!doctype html><html lang="${lang}"><meta charset="utf-8"><title>J
 @font-face{font-family:T;src:url("${fonts("hanken-grotesk", "wght")}");font-weight:100 900}
 @page{size:A4;margin:11mm 14mm}
 *{box-sizing:border-box;margin:0}
-body{font:400 8.8pt/1.36 T;color:#17303d}
+body{font:400 8.8pt/1.3 T;color:#17303d}
 a{color:inherit}
 h1{font-size:28pt;font-weight:720;line-height:1;letter-spacing:-.035em}
-h2{font-size:13pt;font-weight:700;line-height:1.1;margin:4mm 0 1.6mm;color:#1f5f80;break-after:avoid}
+h2{font-size:13pt;font-weight:700;line-height:1.1;margin:3.2mm 0 1.3mm;color:#1f5f80;break-after:avoid}
 h3{font-size:10.2pt;font-weight:750;line-height:1.3}
 .role{font-size:13pt;font-weight:750;margin:2mm 0 1mm}
 .contact{margin-top:2mm;display:flex;flex-wrap:wrap;gap:0 6mm;font-weight:600}
-.item{break-inside:avoid;margin-bottom:1.7mm}
+.item{break-inside:avoid;margin-bottom:1.4mm}
 .meta{font-weight:600}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:0 6mm}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}
@@ -47,7 +47,7 @@ h3{font-size:10.2pt;font-weight:750;line-height:1.3}
 <h2>Experiencia</h2>
 ${career.map((j) => `<div class="item"><h3>${esc(j.role[lang])}, ${esc(j.company)}</h3><p class="meta">${j.period[lang]}</p><p>${esc(j.desc[lang])}</p></div>`).join("")}
 <h2>Formación</h2>
-${education.map((e) => `<div class="item"><h3>${esc(e.title[lang])}</h3><p class="meta">${esc(e.school)}</p>${e.desc ? `<p>${esc(e.desc[lang])}</p>` : ""}</div>`).join("")}
+<div class="two">${education.map((e) => `<div class="item"><h3>${esc(e.title[lang])}</h3><p class="meta">${esc(e.school)}</p>${e.desc ? `<p>${esc(e.desc[lang])}</p>` : ""}</div>`).join("")}</div>
 <h2>Sistemas en producción</h2>
 <div class="two">${work.map((w) => `<div class="item"><h3>${esc(w.title[lang])} (${esc(w.client[lang])})</h3><p>${esc(w.desc[lang])}</p></div>`).join("")}</div>
 <h2>Especialidades</h2>

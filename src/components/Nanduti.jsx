@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef } from "react";
-import { motionOn } from "./motion.js";
-import { patterns, weave } from "./nandutiPattern.js";
+import { motionOn } from "../lib/motion.js";
+import { patterns, weave } from "../lib/nandutiPattern.js";
 
 const WEAVE_MS = 1800;
 const easeOut = (t) => 1 - (1 - t) ** 3;

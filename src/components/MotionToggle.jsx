@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { motionOn, setMotion } from "./motion.js";
+import { motionOn, setMotion } from "../lib/motion.js";
 
 export function useMotion() {
   const [on, setOn] = useState(motionOn);

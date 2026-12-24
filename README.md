@@ -48,21 +48,37 @@ Portfolio/
 │   ├── favicon.svg         # Ícono del sitio (con versiones PNG)
 │   └── Jose_Panza_CV.pdf   # Currículum descargable para Reclutadores / ATS
 ├── scripts/
-│   └── build-cv.mjs        # Genera el CV en PDF desde content.js
+│   └── build-cv.mjs        # Genera el CV en PDF desde src/content/
 ├── src/                    # Código Fuente de la Aplicación
-│   ├── content.js          # Todos los textos (ES/EN), trayectoria, proyectos y repositorios
-│   ├── JosePanzaPortfolio.jsx # Componente Core (Secciones de la página)
-│   ├── JosePanzaPortfolio.test.jsx # Pruebas de interfaz
-│   ├── Carousel.jsx        # Carrusel sobre scroll nativo
-│   ├── Nanduti.jsx         # Encaje animado en canvas
-│   ├── nandutiPattern.js   # Geometría de los tejidos
-│   ├── Strings.jsx         # Guitarra interactiva
-│   ├── ThemeSwitch.jsx     # Selector de tema
-│   ├── MotionToggle.jsx    # Botón de animaciones
-│   ├── motion.js           # Estado de las animaciones y desplazamiento
-│   ├── index.css           # Colores, estilos y animaciones
 │   ├── main.jsx            # Bootstrapper y punto de montaje en el DOM de React
-│   └── setupTests.js       # Configuración global de entorno y matchers de testing
+│   ├── app/
+│   │   └── App.jsx         # Idioma y orden de las secciones
+│   ├── content/            # Datos y textos (ES/EN), sin nada de interfaz
+│   │   ├── index.js        # Punto de acceso único al contenido
+│   │   ├── links.js        # Correo, LinkedIn y GitHub
+│   │   ├── ui.js           # Textos de la interfaz
+│   │   ├── experience.js   # Trayectoria, formación y sistemas en producción
+│   │   ├── skills.js       # Especialidades, seguridad y metodologías
+│   │   └── projects.js     # Proyectos, paquetes y repositorios
+│   ├── sections/           # Una sección de la página por archivo
+│   │   ├── Header.jsx, Hero.jsx, Path.jsx, Work.jsx, Roles.jsx
+│   │   └── Projects.jsx, Repos.jsx, Life.jsx, Contact.jsx
+│   ├── components/         # Piezas de interfaz que usan las secciones
+│   │   ├── Carousel.jsx    # Carrusel sobre scroll nativo
+│   │   ├── Guitar.jsx      # Guitarra interactiva
+│   │   ├── Nanduti.jsx     # Encaje animado en canvas
+│   │   ├── Watermark.jsx   # Encaje de fondo de cada sección
+│   │   ├── TechList.jsx    # Lista de tecnologías
+│   │   └── ThemeSwitch.jsx, MotionToggle.jsx # Tema y animaciones
+│   ├── lib/                # Lógica sin componentes
+│   │   ├── motion.js       # Estado de las animaciones y desplazamiento
+│   │   ├── nandutiPattern.js # Geometría de los tejidos
+│   │   └── site.js         # Rutas de archivos y enlaces externos
+│   ├── styles/
+│   │   └── index.css       # Colores, estilos y animaciones
+│   └── test/
+│       ├── App.test.jsx    # Pruebas de interfaz
+│       └── setup.js        # Configuración global de entorno y matchers de testing
 ├── .gitignore              # Exclusión estricta de binarios, dependencias y variables
 ├── index.html              # Punto de entrada HTML5 con optimización SEO y metadata
 ├── package.json            # Scripts de automatización y manifiesto de dependencias
@@ -70,12 +86,16 @@ Portfolio/
 └── vite.config.js          # Plugin de React, Base Path y configuración de pruebas
 ```
 
+**Dirección de las dependencias:** `app → sections → components → lib`. El contenido (`content/`) no depende de React ni de la interfaz: lo leen `app`, `sections` y el script del CV. Para cambiar un texto o sumar un proyecto alcanza con editar `content/`.
+
 ## 🧠 Core de Ingeniería Inyectado (Matriz de Competencias)
 El portafolio expone de manera dinámica el siguiente mapa de capacidades técnicas:
 
 - **Backend Avanzado:** Java (Spring Boot, Spring Framework), Node.js (NestJS, Express, Prisma, Sequelize), jPOS Framework, Estándar de mensajería financiera ISO-8583, Integraciones criptográficas con HSM (Thales 9000), Python, C# (.NET Core).
 
 - **Frontend & Mobile:** TypeScript, React, Next.js, micro frontends y Flutter.
+
+- **Medios de Pago:** Checkout y links de pago, tokenización, 3-D Secure, pagos recurrentes, QR, reversas automáticas con SAF e integración con Visa, Mastercard, Dinelco y Cybersource.
 
 - **Bases de Datos & Sistemas Legados:** Gestión y optimización de consultas sobre PostgreSQL, SQL Server, Oracle, MySQL, SQLite y entornos corporativos IBM i (AS400) utilizando DB2.
 
@@ -112,7 +132,7 @@ _El servidor local se levantará en_ `http://localhost:5173/portfolio/`
 npm run test
 ```
 
-5. Regenerar el CV después de editar `src/content.js` (requiere Google Chrome):
+5. Regenerar el CV después de editar `src/content/` (requiere Google Chrome):
 ```bash
 npm run cv
 ```

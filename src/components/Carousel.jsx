@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { glide } from "./motion.js";
+import { glide } from "../lib/motion.js";
 
 function Arrow({ flip }) {
   return (
@@ -15,9 +15,18 @@ function Arrow({ flip }) {
  */
 export default function Carousel({ title, intro, items, labels, renderItem, className = "" }) {
   const track = useRef(null);
+  const names = useRef(null);
   const travelling = useRef(false);
   const cancelGlide = useRef(() => {});
   const [active, setActive] = useState(0);
+
+  // En pantallas chicas las pestañas van en una sola fila: la activa se mantiene centrada.
+  useEffect(() => {
+    const row = names.current;
+    const tab = row.children[active];
+    const to = tab.offsetLeft - row.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
+    return glide(() => row.scrollLeft, (x) => (row.scrollLeft = x), Math.max(0, Math.min(to, row.scrollWidth - row.clientWidth)));
+  }, [active]);
 
   const offsetOf = (index) => {
     const el = track.current;
@@ -134,7 +143,7 @@ export default function Carousel({ title, intro, items, labels, renderItem, clas
             <Arrow />
           </button>
         </div>
-        <div className="carousel-names">
+        <div className="carousel-names" ref={names}>
           {items.map((item, i) => (
             <button key={item.id} type="button" aria-current={i === active} onClick={() => goTo(i)}>
               {item.short ?? item.title}
