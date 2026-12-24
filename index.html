@@ -3,10 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jose Panza | Senior Backend Engineer & Systems Architect</title>
-    <meta name="description" content="Portfolio profesional de Jose Panza, Ingeniero de Sistemas especialista en switches transaccionales, pasarelas de pago y alta disponibilidad." />
+    <title>Jose Panza, Tech Lead de backend y pagos</title>
+    <meta name="description" content="Portfolio de Jose Panza, Tech Lead en Paraguay: sistemas de pago, arquitectura, desarrollo full stack y seguridad de aplicaciones." />
+    <meta name="theme-color" content="#1f5f80" />
+    <link rel="canonical" href="https://josepanz.github.io/portfolio/" />
+    <script>
+      // Aplica el tema y las animaciones antes de pintar para que no haya un destello.
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        var dark = saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        var motion = null;
+        try { motion = localStorage.getItem("motion"); } catch (e) {}
+        var still = motion === "off" || (motion !== "on" && matchMedia("(prefers-reduced-motion: reduce)").matches);
+        document.documentElement.dataset.motion = still ? "off" : "on";
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://josepanz.github.io/portfolio/" />
+    <meta property="og:title" content="Jose Panza, Tech Lead de backend y pagos" />
+    <meta property="og:description" content="Sistemas de pago, arquitectura, desarrollo full stack y seguridad de aplicaciones." />
+    <meta property="og:image" content="https://josepanz.github.io/portfolio/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body class="bg-[#030611] text-slate-100">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
