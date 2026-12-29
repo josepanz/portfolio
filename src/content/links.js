@@ -3,4 +3,7 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/jose-panza/",
   github: "https://github.com/josepanz",
 };
-export const repo = (name) => `${links.github}/${name}`;
+
+/** Konnectere vive en su propia organización; el resto, en la cuenta personal. */
+export const org = "https://github.com/konnectere";
+export const repo = (name) => `${name.startsWith("konnectere-") ? org : links.github}/${name}`;

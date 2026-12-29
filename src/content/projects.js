@@ -1,4 +1,4 @@
-import { repo } from "./links.js";
+import { org, repo } from "./links.js";
 
 export const projects = [
   {
@@ -37,7 +37,7 @@ export const projects = [
       en: "Eleven repositories released independently: a shell that composes the modules, one backend per domain, a design system and shared contracts.",
     },
     tech: ["React", "NestJS", "Keycloak", "Redis", "Kubernetes"],
-    links: [["code", repo("konnectere-platform")]],
+    links: [["code", org]],
   },
   {
     id: "tekoapp",

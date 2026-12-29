@@ -107,3 +107,10 @@ test("la guitarra usa la afinación estándar y permite marcar trastes", () => {
   fireEvent.click(screen.getByRole("button", { name: "Soltar trastes" }));
   strings.forEach((s) => expect(s).toHaveAttribute("aria-valuenow", "0"));
 });
+
+test("los repositorios de Konnectere enlazan a su organización", () => {
+  repos.forEach(({ name, url }) => {
+    const owner = name.startsWith("konnectere-") ? "konnectere" : "josepanz";
+    expect(url).toBe(`https://github.com/${owner}/${name}`);
+  });
+});
