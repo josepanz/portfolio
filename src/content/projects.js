@@ -155,8 +155,8 @@ export const packages = [
     title: { es: "Konnectere en npm", en: "Konnectere on npm" },
     registry: "npm",
     theme: "verde",
-    install: "npm install @josepanz/konnectere-ui",
-    url: "https://www.npmjs.com/~josepanz",
+    install: "npm install @konnectere/konnectere-ui",
+    url: "https://www.npmjs.com/org/konnectere",
     items: ["ui", "contracts", "bff-kit", "eslint-config", "tsconfig", "prettier-config", "commitlint-config"],
   },
 ];
