@@ -1,4 +1,4 @@
-import { org, repo } from "./links.js";
+import { orgs, repo } from "./links.js";
 
 export const projects = [
   {
@@ -37,7 +37,7 @@ export const projects = [
       en: "Eleven repositories released independently: a shell that composes the modules, one backend per domain, a design system and shared contracts.",
     },
     tech: ["React", "NestJS", "Keycloak", "Redis", "Kubernetes"],
-    links: [["code", org]],
+    links: [["code", orgs.konnectere]],
   },
   {
     id: "tekoapp",
@@ -60,7 +60,7 @@ export const projects = [
     },
     tech: ["NestJS", "Next.js", "Flutter", "PostgreSQL", "MongoDB"],
     links: [
-      ["code", repo("TekoApp-Backend")],
+      ["code", orgs.tekoapp],
       ["site", "https://teko-app-frontend-web.vercel.app"],
     ],
   },
@@ -175,6 +175,7 @@ export const repos = [
   ["TekoApp-Backend", "TypeScript", { es: "API de TekoApp.", en: "TekoApp API." }],
   ["TekoApp-Frontend-Web", "TypeScript", { es: "Web de TekoApp con Next.js.", en: "TekoApp web app, built with Next.js." }],
   ["TekoApp-Frontend-Mobile", "Dart", { es: "App móvil de TekoApp con Flutter.", en: "TekoApp mobile app, built with Flutter." }],
+  ["teko-backoffice-shell", "TypeScript", { es: "Backoffice de TekoApp para colaboradores, en construcción.", en: "TekoApp back office for staff, under construction." }],
   ["pronostica-ysyry-py", "TypeScript", { es: "Observatorio abierto del agua en Paraguay.", en: "Open water observatory for Paraguay." }],
   ["jarvis-gesture-hud", "Python", { es: "Control de la computadora por gestos.", en: "Computer control through hand gestures." }],
   ["hsm-thales-client", "Java", { es: "Cliente para módulos de seguridad de pagos Thales.", en: "Client for Thales payment security modules." }],

@@ -108,9 +108,9 @@ test("la guitarra usa la afinación estándar y permite marcar trastes", () => {
   strings.forEach((s) => expect(s).toHaveAttribute("aria-valuenow", "0"));
 });
 
-test("los repositorios de Konnectere enlazan a su organización", () => {
+test("los repositorios de Konnectere y TekoApp enlazan a su organización", () => {
   repos.forEach(({ name, url }) => {
-    const owner = name.startsWith("konnectere-") ? "konnectere" : "josepanz";
+    const owner = name.startsWith("konnectere-") ? "konnectere" : /^teko(app)?-/i.test(name) ? "tekoapp" : "josepanz";
     expect(url).toBe(`https://github.com/${owner}/${name}`);
   });
 });
