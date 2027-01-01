@@ -136,6 +136,16 @@ export const patterns = {
     ["spokes", 36, 0.74, 0.92, 0],
     ["scallop", 36, 0.92, 0.99, 1],
   ],
+  // Cinco pétalos: las cinco bandas de las imágenes multiespectrales.
+  pest: [
+    ["petals", 5, 0.05, 0.42, 1],
+    ["petals", 10, 0.3, 0.56, 0],
+    ["ring", 1, 0.56, 0.56, 1],
+    ["fans", 20, 0.56, 0.74, 0],
+    ["ring", 1, 0.74, 0.74, 0],
+    ["petals", 30, 0.74, 0.92, 1],
+    ["scallop", 30, 0.92, 0.99, 0],
+  ],
   mark: [
     ["petals", 12, 0.1, 0.62, 0],
     ["ring", 1, 0.68, 0.68, 0],

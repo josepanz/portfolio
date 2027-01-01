@@ -40,7 +40,7 @@ test("el carrusel avanza con las flechas y se detiene en el final", () => {
   expect(within(carousel).getByRole("button", { name: "Anterior" })).toBeDisabled();
   projects.slice(1).forEach(() => fireEvent.click(next));
   expect(next).toBeDisabled();
-  expect(within(carousel).getByRole("button", { name: "HSM Thales" })).toHaveAttribute("aria-current", "true");
+  expect(within(carousel).getByRole("button", { name: "Hilo" })).toHaveAttribute("aria-current", "true");
 });
 
 test("solo la diapositiva elegida queda activa", () => {

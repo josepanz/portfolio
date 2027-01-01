@@ -129,6 +129,48 @@ export const projects = [
     tech: ["Java 17", "Spring Boot", "PKCS#11"],
     links: [["code", repo("hsm-thales-client")]],
   },
+  {
+    id: "pest",
+    title: "HD Pest Detection",
+    short: "HD Pest",
+    theme: "naranja",
+    summary: {
+      es: "Mi tesis: plagas en papa, detectadas desde un dron",
+      en: "My thesis: potato pests, detected from a drone",
+    },
+    problem: {
+      es: "Revisar un cultivo planta por planta lleva tiempo, y en los datos hay muchas más muestras de una clase que de la otra, algo que engaña a los modelos.",
+      en: "Checking a crop plant by plant takes time, and the data has far more samples of one class than the other, which misleads the models.",
+    },
+    solution: {
+      es: "Una comparación entre redes neuronales y Random Forest con imágenes RGB y multiespectrales, para ver cómo cambian los resultados según el modelo, la función de pérdida y el umbral.",
+      en: "A comparison of neural networks and Random Forest on RGB and multispectral images, to see how results change with the model, the loss function and the threshold.",
+    },
+    tech: ["Python", "TensorFlow", "scikit-learn", "Rasterio"],
+    links: [["code", repo("hd-image-pest-detection-cnn-and-rf")]],
+  },
+  {
+    id: "hilo",
+    title: "Hilo",
+    theme: "azul",
+    shot: "shots/hilo.webp",
+    shotAlt: { es: "Pantalla inicial de Hilo, con una plaza 3D que tiene un ñandutí dibujado en el piso", en: "Hilo title screen, a 3D plaza with ñandutí lace drawn on the ground" },
+    caption: { es: "Pantalla inicial. Se juega en el navegador, en computadora o celular.", en: "Title screen. It runs in the browser, on desktop or mobile." },
+    summary: {
+      es: "Un juego 3D para aprender cómo funciona el código",
+      en: "A 3D game for learning how the code works",
+    },
+    problem: {
+      es: "Entender cómo se conectan varios sistemas leyendo solo documentación cuesta, y se olvida rápido.",
+      en: "Understanding how several systems connect from documentation alone is hard, and easy to forget.",
+    },
+    solution: {
+      es: "Una aventura por misiones que recorre Konnectere, Guardian y TekoApp: cada atacante representa un riesgo de OWASP y se vence con la defensa real del sistema.",
+      en: "A mission-based adventure through Konnectere, Guardian and TekoApp: each attacker stands for an OWASP risk and is beaten with the system's real defence.",
+    },
+    tech: ["JavaScript", "three.js", "WebGL"],
+    links: [["play", "https://josepanz.github.io/hilo/"]],
+  },
 ];
 
 export const packages = [
@@ -171,6 +213,7 @@ export const repos = [
   ["PorMariaApp", "Dart", { es: "Aplicación móvil del Grupo Por María.", en: "Mobile app for Grupo Por María." }],
   ["PorMariaAppApi", "Java", { es: "API que alimenta la aplicación Por María.", en: "API behind the Por María app." }],
   ["portfolio", "JavaScript", { es: "El código de este sitio.", en: "The code of this site." }],
+  ["hilo", "JavaScript", { es: "Juego 3D para aprender cómo se conectan mis sistemas.", en: "3D game for learning how my systems connect." }],
   ["guardian", "TypeScript", { es: "Toolkit de seguridad para Node y Java.", en: "Security toolkit for Node and Java." }],
   ["TekoApp-Backend", "TypeScript", { es: "API de TekoApp.", en: "TekoApp API." }],
   ["TekoApp-Frontend-Web", "TypeScript", { es: "Web de TekoApp con Next.js.", en: "TekoApp web app, built with Next.js." }],
